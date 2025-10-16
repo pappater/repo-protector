@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repo Protector - Git Pre-commit Hook Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🛡️ Repo Protector</h1>
+            <p class="tagline">Comprehensive Git Pre-commit Hook Protection System</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h2>What is a Pre-commit Hook?</h2>
+            <p>A pre-commit hook is a script that runs automatically every time you run <code>git commit</code>. It can be used to check code quality, enforce policies, and prevent mistakes before changes are recorded in your repository history.</p>
+        </section>
+
+        <section class="demo">
+            <h2>Interactive Demo</h2>
+            <p>Try committing code that violates various rules and see which checks would fail:</p>
+            
+            <div class="demo-container">
+                <div class="code-editor">
+                    <label for="codeInput">Enter your code:</label>
+                    <textarea id="codeInput" placeholder="// Type or paste your code here...
+function example() {
+    console.log('Hello World');
+}"></textarea>
+                    
+                    <div class="file-info">
+                        <label for="fileName">File name:</label>
+                        <input type="text" id="fileName" placeholder="example.js" value="example.js">
+                    </div>
+                    
+                    <button id="checkBtn" class="check-button">Check Code</button>
+                </div>
+
+                <div class="results">
+                    <h3>Check Results</h3>
+                    <div id="resultOutput" class="result-output">
+                        <p class="placeholder">Results will appear here after checking...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="checks-list">
+            <h2>Protection Checks (22 Total)</h2>
+            <div class="checks-grid">
+                <div class="check-card">
+                    <div class="check-icon">📦</div>
+                    <h3>Large File Check</h3>
+                    <p>Blocks files larger than 100 MB</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">⚔️</div>
+                    <h3>Merge Conflict Markers</h3>
+                    <p>Prevents unresolved conflict markers</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">🔑</div>
+                    <h3>Secret Key Detection</h3>
+                    <p>Blocks API keys and secrets</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">🐛</div>
+                    <h3>Debug Code</h3>
+                    <p>Prevents console.log and debugger</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">📝</div>
+                    <h3>File Naming</h3>
+                    <p>Enforces kebab-case or snake_case</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">✅</div>
+                    <h3>TODO/FIXME Check</h3>
+                    <p>Blocks unfinished work markers</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">🏗️</div>
+                    <h3>Generated Files</h3>
+                    <p>Blocks dist/, build/, .env files</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">©️</div>
+                    <h3>License Header</h3>
+                    <p>Requires Copyright notice</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">🔚</div>
+                    <h3>Trailing Whitespace</h3>
+                    <p>Blocks trailing spaces</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">↩️</div>
+                    <h3>EOF Newline</h3>
+                    <p>Requires newline at end</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">💾</div>
+                    <h3>Binary Files</h3>
+                    <p>Blocks executables and images</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">⭾</div>
+                    <h3>Tabs vs Spaces</h3>
+                    <p>Blocks tab characters</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">🔄</div>
+                    <h3>Line Endings</h3>
+                    <p>Enforces LF over CRLF</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">📏</div>
+                    <h3>File Size</h3>
+                    <p>Blocks files > 1000 lines</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">🌍</div>
+                    <h3>ASCII Characters</h3>
+                    <p>Blocks non-ASCII content</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">📄</div>
+                    <h3>Empty Files</h3>
+                    <p>Blocks empty files</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">♻️</div>
+                    <h3>Duplicate Lines</h3>
+                    <p>Detects duplicate content</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">🔓</div>
+                    <h3>File Permissions</h3>
+                    <p>Blocks world-writable files</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">📭</div>
+                    <h3>Trailing Blank Lines</h3>
+                    <p>Blocks excess blank lines</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">🚧</div>
+                    <h3>WIP Detection</h3>
+                    <p>Blocks Work-In-Progress files</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">🌿</div>
+                    <h3>Branch Protection</h3>
+                    <p>Prevents direct commits to main</p>
+                </div>
+                
+                <div class="check-card">
+                    <div class="check-icon">✨</div>
+                    <h3>ESLint Integration</h3>
+                    <p>Runs linter if available</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="usage">
+            <h2>Installation & Usage</h2>
+            <div class="usage-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Clone the Repository</h3>
+                        <pre><code>git clone https://github.com/pappater/repo-protector.git
+cd repo-protector</code></pre>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Create Pre-commit Hook</h3>
+                        <p>Create your pre-commit hook script in <code>.git/hooks/pre-commit</code> with the desired checks.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Make it Executable</h3>
+                        <pre><code>chmod +x .git/hooks/pre-commit</code></pre>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Test the Hook</h3>
+                        <p>Try committing files from the examples directory to see the hooks in action!</p>
+                        <pre><code>git add debug_code.js
+git commit -m "test commit"</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="examples">
+            <h2>Example Files</h2>
+            <p>This repository includes example files that demonstrate each type of violation:</p>
+            <ul class="example-list">
+                <li><code>debug_code.js</code> - Contains console.log statement</li>
+                <li><code>todo_check.js</code> - Contains TODO comment</li>
+                <li><code>trailing_ws.js</code> - Has trailing whitespace</li>
+                <li><code>tabs_in_file.js</code> - Contains tab characters</li>
+                <li><code>no_newline.js</code> - Missing newline at EOF</li>
+                <li><code>WIP_feature.js</code> - Has WIP in filename</li>
+                <li><code>BadFileName.js</code> - Uses PascalCase</li>
+                <li><code>duplicate_lines.js</code> - Contains duplicate lines</li>
+                <li><code>empty_file.js</code> - Empty file</li>
+                <li><code>non_ascii.js</code> - Contains non-ASCII characters</li>
+                <li>And more...</li>
+            </ul>
+        </section>
+
+        <section class="resources">
+            <h2>Resources</h2>
+            <ul class="resource-links">
+                <li><a href="https://git-scm.com/docs/githooks" target="_blank">Git Hooks Documentation</a></li>
+                <li><a href="https://pre-commit.com/" target="_blank">pre-commit Framework</a></li>
+                <li><a href="https://eslint.org/" target="_blank">ESLint</a></li>
+                <li><a href="https://github.com/pappater/repo-protector" target="_blank">GitHub Repository</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Repo Protector. Open source project for educational purposes.</p>
+            <p>Licensed under MIT. Adapt and use at your own risk.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
