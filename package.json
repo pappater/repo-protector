@@ -1,0 +1,32 @@
+{
+  "name": "repo-protector",
+  "version": "1.0.0",
+  "description": "Interactive demonstration of Git pre-commit hook protections",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm run build:copy",
+    "build:copy": "mkdir -p build && cp -r docs/* build/ && cp index.html build/ && cp styles.css build/ && cp script.js build/",
+    "deploy": "./deploy.sh",
+    "serve": "npx http-server build -p 8080"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pappater/repo-protector.git"
+  },
+  "keywords": [
+    "git",
+    "pre-commit",
+    "hooks",
+    "git-hooks",
+    "code-quality"
+  ],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/pappater/repo-protector/issues"
+  },
+  "homepage": "https://pappater.github.io/repo-protector/",
+  "devDependencies": {
+    "gh-pages": "^6.1.1"
+  }
+}
