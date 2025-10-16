@@ -4,10 +4,10 @@
   "description": "Interactive demonstration of Git pre-commit hook protections",
   "main": "index.js",
   "scripts": {
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
     "build": "npm run build:copy",
-    "build:copy": "mkdir -p build && cp -r docs/* build/ && cp index.html build/ && cp styles.css build/ && cp script.js build/"
+    "build:copy": "mkdir -p build && cp -r docs/* build/ && cp index.html build/ && cp styles.css build/ && cp script.js build/",
+    "deploy": "./deploy.sh",
+    "serve": "npx http-server build -p 8080"
   },
   "repository": {
     "type": "git",

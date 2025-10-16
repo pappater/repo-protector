@@ -139,6 +139,23 @@ open index.html
 
 ### Option 3: Deploy Your Own Instance
 
+#### Automatic Deployment (Recommended)
+This repository includes a GitHub Actions workflow that automatically deploys to GitHub Pages when changes are pushed to the main branch.
+
+1. **Enable GitHub Pages** in your repository settings:
+   - Go to Settings > Pages
+   - Under "Build and deployment", select "GitHub Actions" as the source
+
+2. **Push to main branch**:
+   ```bash
+   git push origin main
+   ```
+
+The workflow will automatically build and deploy the site.
+
+#### Manual Deployment
+If you prefer to deploy manually from the terminal:
+
 ```bash
 # Install dependencies
 npm install
@@ -146,9 +163,11 @@ npm install
 # Build for deployment
 npm run build
 
-# Deploy to GitHub Pages
-npm run deploy
+# Deploy using the provided script
+./deploy.sh
 ```
+
+Note: Manual deployment requires push access to the repository.
 
 ---
 
